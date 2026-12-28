@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VYRA Auto-Update Manifest (latest.json)",
+  "description": "Static website release metadata. Production app updater URLs can be set separately once a public HTTPS domain exists.",
+  "type": "object",
+  "required": ["version", "url", "sha256"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d+){0,3}$",
+      "description": "Dotted integers (1 to 4 parts), e.g. '2.5.0'."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^(public/|https://)",
+      "description": "Deployment-safe download URL to VYRA-<version>.exe. Relative public/downloads paths are valid for static hosting."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "description": "Exact 64-character hexadecimal SHA-256 checksum of the executable referenced by url. Lowercased by validate_manifest()."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 4000,
+      "description": "Release notes shown in vyra/ui/updatedialog.py. Extracted from '## <version>' in CHANGELOG.md by tools/release.py; truncated to 4000 chars."
+    },
+    "page": {
+      "type": "string",
+      "pattern": "^(|https://.*)$",
+      "description": "Optional HTTPS download page URL used by updatedialog.py when VYRA runs from source and cannot self-install. Non-HTTPS values are cleared."
+    }
+  }
+}
