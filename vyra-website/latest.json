@@ -1,0 +1,11 @@
+{
+  "version": "2.4.0",
+  "timestamp": "2026-12-26T10:00:00Z",
+  "release_notes": "## VYRA v2.4.0 - Fire Timing Fix & Improvements\n\n### Fixes\n- Fixed fire button timing synchronization issues\n- Improved input response latency\n- Enhanced macro execution accuracy\n\n### Changes\n- Fire button now has 100 clicks/sec rate limit for safety\n- High-resolution timers for precise input timing\n- Refined DPI sensitivity calibration\n\n### Improvements\n- Better Windows 11 24H2 compatibility\n- Reduced CPU usage during idle states\n- Improved settings backup reliability",
+  "download_url": "https://github.com/vyra-project/vyra/releases/download/v2.4.0/VYRA-2.4.0-installer.exe",
+  "sha256": "PLACEHOLDER_SHA256_HASH_64_HEX_CHARACTERS_TO_BE_REPLACED",
+  "size_bytes": 15728640,
+  "min_supported_version": "2.0.0",
+  "changelog_url": "https://vyra.dev/releases.html",
+  "issues_url": "https://github.com/vyra-project/vyra/issues"
+}

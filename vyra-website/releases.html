@@ -1,0 +1,445 @@
+<!doctype html>
+<!-- 
+  VYRA Releases & Changelog Page
+  Based on 8B app-landing-page-template (MIT License)
+  Copyright (c) 2026 VYRA - Mouse & Keyboard Control Centre for Windows 11
+  
+  MIT License: free for any use; the only condition is to keep this notice.
+  Design: 8B - https://8b.com/templates/linea/
+  Source: https://github.com/8bsite/app-landing-page-template
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRA Releases & Changelog - Control Beyond Limits</title>
+<meta name="description" content="View all VYRA releases, download the latest version, and read the changelog. 100% free and open-source mouse & keyboard control software for Windows 11.">
+<meta name="generator" content="VYRA Website">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VYRA Releases & Changelog">
+<meta property="og:description" content="View all VYRA releases, download the latest version, and read the changelog.">
+<meta property="og:image" content="https://vyra.dev/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%239d4edd'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  --color-1: #0a0a0a;
+  --color-2: #1a1a2e;
+  --color-3: #2d2d44;
+  --color-4: #9d4edd;
+  --color-5: #7d7d9e;
+  --color-6: #0f0f1f;
+  --color-7: #c7c7e6;
+  --color-8: #161625;
+  --color-9: #a0a0c0;
+  --font-1: "Inter", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-1);
+  background-color: var(--color-1);
+  color: #e0e0e0;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+section { padding: 80px 24px; }
+[data-8b="container"] { max-width: 1120px; margin: 0 auto; }
+[data-8b="grid"] { display: grid; gap: 40px; }
+[data-8b="grid-2"] { grid-template-columns: repeat(2, 1fr); }
+[data-8b="grid-3"] { grid-template-columns: repeat(3, 1fr); }
+[data-8b="grid-4"] { grid-template-columns: repeat(4, 1fr); }
+[data-8b="grid-5"] { grid-template-columns: repeat(5, 1fr); }
+[data-8b="section-title"] { text-align: center; margin-bottom: 56px; }
+[data-8b="section-title"] h2 { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--color-7); }
+[data-8b="section-title"] p { color: var(--color-5); max-width: 600px; margin: 0 auto; }
+[data-8b="btn"] { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+[data-8b="btn-primary"] { background: var(--color-4); color: #fff; box-shadow: 0 4px 20px rgba(157, 78, 221, 0.3); }
+[data-8b="btn-primary"]:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(157, 78, 221, 0.4); }
+[data-8b="btn-secondary"] { background: transparent; border: 2px solid var(--color-3); color: var(--color-7); }
+[data-8b="btn-secondary"]:hover { border-color: var(--color-4); color: var(--color-4); }
+[data-8b="btn-ghost"] { background: transparent; color: var(--color-5); }
+[data-8b="btn-ghost"]:hover { color: var(--color-4); }
+[data-8b="nav"] { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 24px; background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+[data-8b="nav"] [data-8b="container"] { display: flex; justify-content: space-between; align-items: center; }
+[data-8b="logo"] { font-weight: 700; font-size: 24px; color: var(--color-7); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+[data-8b="logo"] span { color: var(--color-4); }
+[data-8b="nav-links"] { display: flex; gap: 24px; align-items: center; }
+[data-8b="nav-links"] a { color: var(--color-5); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+[data-8b="nav-links"] a:hover { color: var(--color-4); }
+[data-8b="mobile-menu-btn"] { display: none; background: none; border: none; color: var(--color-7); font-size: 24px; cursor: pointer; }
+@media (max-width: 900px) { [data-8b="nav-links"] { display: none; } [data-8b="mobile-menu-btn"] { display: block; } }
+
+[data-8b="releases-header"] { padding: 160px 24px 100px; position: relative; overflow: hidden; text-align: center; }
+[data-8b="releases-header"]::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(120% 120% at 50% 0%, rgba(157, 78, 221, 0.15), transparent 60%); }
+[data-8b="releases-header"] [data-8b="container"] { position: relative; z-index: 2; }
+[data-8b="releases-header"] h1 { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 24px; color: #fff; }
+[data-8b="releases-header"] p { font-size: 18px; color: var(--color-5); margin-bottom: 32px; }
+[data-8b="badges"] { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 32px; }
+[data-8b="badge"] { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(157, 78, 221, 0.1); border: 1px solid rgba(157, 78, 221, 0.2); border-radius: 20px; font-size: 14px; color: var(--color-7); }
+[data-8b="badge"] svg { width: 18px; height: 18px; color: var(--color-4); }
+
+[data-8b="latest-release"] { background: var(--color-2); border-radius: 24px; padding: 48px; margin-bottom: 60px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+[data-8b="release-version"] { font-size: 48px; font-weight: 800; color: var(--color-4); margin-bottom: 16px; }
+[data-8b="release-date"] { color: var(--color-5); font-size: 16px; margin-bottom: 32px; }
+[data-8b="release-badges"] { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+[data-8b="release-badges"] .badge { background: rgba(157, 78, 221, 0.15); border-color: rgba(157, 78, 221, 0.3); }
+[data-8b="download-cta"] { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+[data-8b="download-btn"] { display: inline-flex; align-items: center; gap: 12px; padding: 18px 36px; background: var(--color-4); color: #fff; border-radius: 14px; font-size: 18px; font-weight: 700; text-decoration: none; transition: all 0.2s; box-shadow: 0 8px 30px rgba(157, 78, 221, 0.4); }
+[data-8b="download-btn"]:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(157, 78, 221, 0.5); }
+[data-8b="download-btn"] svg { width: 28px; height: 28px; }
+[data-8b="sha-section"] { background: var(--color-6); border-radius: 16px; padding: 24px; margin-top: 32px; border: 1px solid rgba(255,255,255,0.05); }
+[data-8b="sha-section"] h3 { font-size: 16px; font-weight: 600; color: var(--color-7); margin-bottom: 12px; }
+[data-8b="sha-value"] { font-family: monospace; font-size: 14px; color: var(--color-5); word-break: break-all; background: var(--color-1); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); }
+
+[data-8b="changelog-section"] { margin-bottom: 60px; }
+[data-8b="changelog-section"] h2 { font-size: 32px; font-weight: 700; color: var(--color-7); margin-bottom: 32px; }
+[data-8b="changelog"] { max-width: 900px; margin: 0 auto; }
+[data-8b="changelog"] h3 { font-size: 24px; font-weight: 700; color: var(--color-7); margin: 32px 0 16px; }
+[data-8b="changelog"] ul { list-style: none; }
+[data-8b="changelog"] ul li { display: flex; gap: 12px; margin-bottom: 12px; color: var(--color-5); line-height: 1.6; }
+[data-8b="changelog"] ul li::before { content: '•'; color: var(--color-4); font-weight: 700; }
+[data-8b="changelog"] ul li.fixed::before { content: '✓'; }
+[data-8b="changelog"] ul li.new::before { content: '+'; }
+[data-8b="changelog"] ul li.changed::before { content: '~'; }
+[data-8b="changelog"] ul li.improved::before { content: '↑'; }
+
+[data-8b="release-history"] { max-width: 1100px; margin: 0 auto; }
+[data-8b="release-history"] h2 { font-size: 32px; font-weight: 700; color: var(--color-7); margin-bottom: 32px; }
+[data-8b="release-table"] { width: 100%; border-collapse: collapse; background: var(--color-2); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+[data-8b="release-table"] th { background: var(--color-6); padding: 16px; text-align: left; font-weight: 600; color: var(--color-7); font-size: 14px; }
+[data-8b="release-table"] td { padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+[data-8b="release-table"] tr:last-child td { border-bottom: none; }
+[data-8b="release-table"] tr:hover td { background: rgba(157, 78, 221, 0.05); }
+[data-8b="version"] { font-weight: 700; color: var(--color-4); font-size: 16px; }
+[data-8b="release-date"] { color: var(--color-5); font-size: 14px; }
+[data-8b="release-actions"] { display: flex; gap: 12px; }
+[data-8b="release-btn"] { padding: 8px 16px; border-radius: 8px; font-size: 14px; text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+[data-8b="release-btn-download"] { background: var(--color-4); color: #fff; }
+[data-8b="release-btn-download"]:hover { background: #8b3ec5; }
+[data-8b="release-btn-changelog"] { background: var(--color-3); color: var(--color-7); }
+[data-8b="release-btn-changelog"]:hover { background: var(--color-4); color: #fff; }
+[data-8b="release-table"] th:first-child, [data-8b="release-table"] td:first-child { padding-left: 24px; }
+[data-8b="release-table"] th:last-child, [data-8b="release-table"] td:last-child { padding-right: 24px; }
+
+[data-8b="report-bug"] { text-align: center; padding: 60px 24px; background: var(--color-2); border-radius: 24px; margin-bottom: 60px; }
+[data-8b="report-bug"] h2 { font-size: 32px; font-weight: 700; color: var(--color-7); margin-bottom: 16px; }
+[data-8b="report-bug"] p { color: var(--color-5); margin-bottom: 32px; font-size: 16px; }
+[data-8b="bug-report-btn"] { padding: 16px 32px; border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.2s; background: var(--color-4); color: #fff; }
+[data-8b="bug-report-btn"]:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(157, 78, 221, 0.3); }
+[data-8b="bug-report-btn"] svg { width: 20px; height: 20px; }
+
+[data-8b="footer"] { background: var(--color-1); border-top: 1px solid rgba(255,255,255,0.05); padding: 60px 24px 30px; }
+[data-8b="footer"] [data-8b="container"] { max-width: 1000px; }
+[data-8b="footer-grid"] { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+[data-8b="footer"] h4 { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--color-7); }
+[data-8b="footer"] p { font-size: 14px; color: var(--color-5); margin-bottom: 16px; }
+[data-8b="footer"] ul { list-style: none; }
+[data-8b="footer"] li { margin-bottom: 8px; }
+[data-8b="footer"] a { color: var(--color-5); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+[data-8b="footer"] a:hover { color: var(--color-4); }
+[data-8b="footer-bottom"] { padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+[data-8b="footer-bottom"] p { color: var(--color-5); font-size: 13px; margin: 0; }
+[data-8b="footer-bottom"] .socials { display: flex; gap: 16px; }
+[data-8b="social-link"] { width: 36px; height: 36px; border-radius: 50%; background: var(--color-6); display: flex; align-items: center; justify-content: center; color: var(--color-5); text-decoration: none; transition: all 0.2s; }
+[data-8b="social-link"]:hover { background: var(--color-4); color: #fff; }
+@media (max-width: 900px) { [data-8b="footer-grid"] { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { [data-8b="releases-header"] h1 { font-size: 36px; } [data-8b="section-title"] h2 { font-size: 28px; } [data-8b="latest-release"] { padding: 32px; } [data-8b="release-version"] { font-size: 36px; } [data-8b="footer-grid"] { grid-template-columns: 1fr; } [data-8b="nav-links"].active { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--color-2); border-bottom: 1px solid rgba(255,255,255,0.05); } [data-8b="nav-links"] a { padding: 16px 24px; display: block; } [data-8b="nav-links"] { display: none; } [data-8b="nav-links"].active { display: flex; } [data-8b="mobile-menu-btn"].active::before { content: "×"; } }
+
+[data-8b="reveal"] { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+[data-8b="reveal"].in-view { opacity: 1; transform: translateY(0); }
+[data-8b="stagger-1"] { transition-delay: 0.1s; }
+[data-8b="stagger-2"] { transition-delay: 0.2s; }
+[data-8b="stagger-3"] { transition-delay: 0.3s; }
+[data-8b="stagger-4"] { transition-delay: 0.4s; }
+[data-8b="stagger-5"] { transition-delay: 0.5s; }
+[data-8b="parallax"] { transition: transform 0.1s ease-out; }
+
+[data-8b="mobile-menu-btn"].active::before { content: "×"; }
+</style>
+</head>
+<body>
+<header data-8b="nav">
+  <div data-8b="container">
+    <a href="index.html" data-8b="logo">
+      <span>V</span>VYRA
+    </a>
+    <nav data-8b="nav-links">
+      <a href="index.html">Home</a>
+      <a href="releases.html">Releases</a>
+    </nav>
+    <button data-8b="mobile-menu-btn" aria-label="Toggle menu">
+      ☰
+    </button>
+  </div>
+</header>
+
+<section data-8b="releases-header" data-8b="parallax">
+  <div data-8b="container">
+    <div data-8b="reveal>
+      <h1>Releases & Changelog</h1>
+      <p>View all VYRA releases, download the latest version, and read the complete changelog.</p>
+      <div data-8b="badges>
+        <span data-8b="badge><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Free Plan</span>
+        <span data-8b="badge><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Open Source</span>
+        <span data-8b="badge><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Windows 11</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing">
+  <div data-8b="container">
+    <div data-8b="latest-release" data-8b="reveal>
+      <h2 data-8b="release-version>v2.4.0</h2>
+      <p data-8b="release-date>Released: December 2026</p>
+      <div data-8b="release-badges>
+        <span data-8b="badge data-8b="stagger-1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Free Plan</span>
+        <span data-8b="badge data-8b="stagger-2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Open Source</span>
+        <span data-8b="badge data-8b="stagger-3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Windows 11</span>
+      </div>
+      
+      <div data-8b="download-cta data-8b="stagger-4>
+        <a href="https://github.com/vyra-project/vyra/releases/latest" data-8b="download-btn>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download v2.4.0
+        </a>
+      </div>
+      
+        <div data-8b="sha-section data-8b="stagger-5>
+        <h3>SHA-256 Checksum</h3>
+        <p data-8b="sha-value>REPLACE_WITH_ACTUAL_SHA256_HASH_64_HEX_CHARACTERS</p>
+        <p style="color: var(--color-5); font-size: 12px; margin-top: 8px;">Verify file integrity after download</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing" data-8b="parallax>
+  <div data-8b="container">
+    <div data-8b="changelog-section" data-8b="reveal>
+      <h2>Changelog - v2.4.0</h2>
+      <div data-8b="changelog>
+        <h3>NEW Features</h3>
+        <ul>
+          <li class="new">Built-in help system: "?" button next to every section and setting for plain-language explanations</li>
+          <li class="new">Automatic updates: checks at startup and every few hours, downloads only with user consent</li>
+          <li class="new">Release automation: release.bat and tools/release.py for building releases</li>
+        </ul>
+        
+        <h3>CHANGED Improvements</h3>
+        <ul>
+          <li class="changed">Fire button now has 100 clicks/sec rate limit for safety</li>
+          <li class="changed">High-resolution timers for precise input timing</li>
+          <li class="changed">Calmer, more refined UI: darker panels, thin dividers, bundled Inter font</li>
+        </ul>
+        
+        <h3>FIXED Issues</h3>
+        <ul>
+          <li class="fixed">Fire button timing synchronization issues</li>
+          <li class="fixed">build.bat now works when "pyinstaller" is not on PATH</li>
+          <li class="fixed">build.bat includes every page (fixes "No module named vyra.ui.pages")</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing">
+  <div data-8b="container">
+    <div data-8b="release-history" data-8b="reveal>
+      <h2>Release History</h2>
+      <table data-8b="release-table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Date</th>
+            <th>Changes</th>
+            <th>Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span data-8b="version>v2.4.0</span></td>
+            <td><span data-8b="release-date>December 2026</span></td>
+            <td>Full-width header, built-in help, automatic updates</td>
+            <td>
+              <div data-8b="release-actions>
+                <a href="https://github.com/vyra-project/vyra/releases/tag/v2.4.0" data-8b="release-btn data-8b="release-btn-download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
+                  Download
+                </a>
+                <a href="#changelog" data-8b="release-btn data-8b="release-btn-changelog>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                  Changelog
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><span data-8b="version>v2.3.0</span></td>
+            <td><span data-8b="release-date>October 2026</span></td>
+            <td>Hold-to-fire, simpler look</td>
+            <td>
+              <div data-8b="release-actions>
+                <a href="https://github.com/vyra-project/vyra/releases/tag/v2.3.0" data-8b="release-btn data-8b="release-btn-download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
+                  Download
+                </a>
+                <a href="https://github.com/vyra-project/vyra/blob/main/CHANGELOG.md" data-8b="release-btn data-8b="release-btn-changelog>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                  Changelog
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><span data-8b="version>v2.2.0</span></td>
+            <td><span data-8b="release-date>August 2026</span></td>
+            <td>Navigation, new mouse mapping</td>
+            <td>
+              <div data-8b="release-actions>
+                <a href="https://github.com/vyra-project/vyra/releases/tag/v2.2.0" data-8b="release-btn data-8b="release-btn-download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
+                  Download
+                </a>
+                <a href="https://github.com/vyra-project/vyra/blob/main/CHANGELOG.md" data-8b="release-btn data-8b="release-btn-changelog>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                  Changelog
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><span data-8b="version>v2.1.0</span></td>
+            <td><span data-8b="release-date>July 2026</span></td>
+            <td>Cosmic theme + navigation fix</td>
+            <td>
+              <div data-8b="release-actions>
+                <a href="https://github.com/vyra-project/vyra/releases/tag/v2.1.0" data-8b="release-btn data-8b="release-btn-download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
+                  Download
+                </a>
+                <a href="https://github.com/vyra-project/vyra/blob/main/CHANGELOG.md" data-8b="release-btn data-8b="release-btn-changelog>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                  Changelog
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><span data-8b="version>v2.0.0</span></td>
+            <td><span data-8b="release-date>June 2026</span></td>
+            <td>VYRA first release</td>
+            <td>
+              <div data-8b="release-actions>
+                <a href="https://github.com/vyra-project/vyra/releases/tag/v2.0.0" data-8b="release-btn data-8b="release-btn-download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
+                  Download
+                </a>
+                <a href="https://github.com/vyra-project/vyra/blob/main/CHANGELOG.md" data-8b="release-btn data-8b="release-btn-changelog>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                  Changelog
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section data-8b="report-bug" data-8b="parallax>
+  <div data-8b="container">
+    <div data-8b="reveal>
+      <h2>Found a Bug?</h2>
+      <p>Please report issues on GitHub. We actively monitor and address bug reports to keep VYRA stable and reliable.</p>
+      <a href="https://github.com/vyra-project/vyra/issues/new" data-8b="bug-report-btn>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.15 10H3.75a2.25 2.25 0 0 0-2.25 2.25v9a2.25 2.25 0 0 0 2.25 2.25h17.25a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25Z"/><path d="M9 6h12"/><path d="M9 12h12"/><path d="M9 18h12"/></svg>
+        Report a Bug on GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer data-8b="footer">
+  <div data-8b="container">
+    <div data-8b="footer-grid>
+      <div>
+        <a href="index.html" data-8b="logo>
+          <span>V</span>VYRA
+        </a>
+        <p>VYRA is the ultimate free and open-source mouse & keyboard control centre for Windows 11. Remap buttons, create macros, adjust DPI, and more.</p>
+        <div data-8b="footer-bottom] .socials">
+          <a href="https://github.com/vyra-project/vyra" data-8b="social-link>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://discord.gg/vyra" data-8b="social-link>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a href="https://reddit.com/r/vyra" data-8b="social-link>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c.563.076 1.018.172 1.39.283l1.98-3.715c.457-.085.857-.475.953-.933zm-7.507 2.056c.615-.136 1.048-.495 1.226-.937l2.573.527.693-3.248c-.644-.104-1.165-.239-1.581-.39l-2.259 3.333a1.224 1.224 0 0 1-.976.744zm5.16 5.119c-.67 0-1.245-.55-1.245-1.229 0-.677.565-1.232 1.245-1.232.678 0 1.233.546 1.229 1.229 0 .673-.546 1.229-1.229 1.229zm-5.281 0c-.677 0-1.232-.546-1.232-1.229 0-.683.555-1.233 1.232-1.233.678 0 1.233.55 1.229 1.233 0 .679-.546 1.229-1.229 1.229zm7.574 2.748c.354.192.65.45.862.761l-4.423 2.05a1.1 1.1 0 0 1-1.248 0l-4.423-2.05a1.216 1.216 0 0 1 .862-.761l4.423-2.05a1.227 1.227 0 0 1 1.229 0l4.423 2.05z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#modules">Modules</a></li>
+          <li><a href="index.html#download">Download</a></li>
+          <li><a href="releases.html">Releases</a></li>
+          <li><a href="https://github.com/vyra-project/vyra">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="https://discord.gg/vyra">Discord</a></li>
+          <li><a href="https://reddit.com/r/vyra">Reddit</a></li>
+          <li><a href="index.html#contact">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">License</a></li>
+        </ul>
+      </div>
+    </div>
+    <div data-8b="footer-bottom">
+      <p>© 2026 VYRA - Mouse & Keyboard Control Centre for Windows 11. MIT License.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-8b="reveal"]').forEach(el => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  observer.observe(el);
+});
+document.querySelectorAll('[data-8b="mobile-menu-btn"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelector('[data-8b="nav-links"]').classList.toggle('active');
+    btn.classList.toggle('active');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "version": "2.4.0",
+  "releases": [
+    {
+      "version": "2.4.0",
+      "date": "2026-12-26",
+      "changelog": {
+        "new": [
+          "Built-in help system: \"?\" button next to every section and setting for plain-language explanations",
+          "Automatic updates: checks at startup and every few hours, downloads only with user consent",
+          "Release automation: release.bat and tools/release.py for building releases"
+        ],
+        "changed": [
+          "Fire button now has 100 clicks/sec rate limit for safety",
+          "High-resolution timers for precise input timing",
+          "Calmer, more refined UI: darker panels, thin dividers, bundled Inter font"
+        ],
+        "fixed": [
+          "Fixed fire button timing synchronization issues",
+          "build.bat now works when \"pyinstaller\" is not on PATH",
+          "build.bat includes every page (fixes \"No module named vyra.ui.pages\")"
+        ]
+      },
+      "checksums": {
+        "sha256": "PLACEHOLDER_SHA256_HASH_64_HEX_CHARACTERS_TO_BE_REPLACED"
+      },
+      "downloads": {
+        "windows_installer": "https://github.com/vyra-project/vyra/releases/download/v2.4.0/VYRA-2.4.0-installer.exe",
+        "windows_portable": "https://github.com/vyra-project/vyra/releases/download/v2.4.0/VYRA-2.4.0-portable.zip"
+      }
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-10-15",
+      "changelog": {
+        "new": [
+          "Fire page has \"Hold this button to fire\" picker (Side 1, Side 2, wheel click, ...)",
+          "Click as Left / Right / Middle / Mouse 4 / Mouse 5 options",
+          "Default speed 3-5 clicks per second, changing randomly about once a second"
+        ],
+        "changed": [
+          "Fire Button is hold-to-fire only (no toggle mode)",
+          "Power control is now a plain switch with one status word",
+          "Calmer, more hand-made look: plain panel titles, no decorative card icons"
+        ],
+        "fixed": []
+      },
+      "checksums": {
+        "sha256": "PLACEHOLDER_SHA256_FOR_v2.3.0"
+      },
+      "downloads": {
+        "windows_installer": "https://github.com/vyra-project/vyra/releases/download/v2.3.0/VYRA-2.3.0-installer.exe",
+        "windows_portable": "https://github.com/vyra-project/vyra/releases/download/v2.3.0/VYRA-2.3.0-portable.zip"
+      }
+    },
+    {
+      "version": "2.2.0",
+      "date": "2026-08-20",
+      "changelog": {
+        "new": [
+          "Back / Forward arrows in the header (also Alt+Left / Alt+Right)",
+          "Button Mapping rebuilt around a redesigned mouse picture",
+          "Wheel scroll up/down and DPI button are assignable",
+          "Detect my DPI button feature"
+        ],
+        "changed": [
+          "One clear power button in the header",
+          "Cleaner info system with working help buttons"
+        ],
+        "fixed": [
+          "(i) info icon did nothing",
+          "Assignments that could never work are no longer saved"
+        ]
+      },
+      "checksums": {
+        "sha256": "PLACEHOLDER_SHA256_FOR_v2.2.0"
+      },
+      "downloads": {
+        "windows_installer": "https://github.com/vyra-project/vyra/releases/download/v2.2.0/VYRA-2.2.0-installer.exe",
+        "windows_portable": "https://github.com/vyra-project/vyra/releases/download/v2.2.0/VYRA-2.2.0-portable.zip"
+      }
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-07-10",
+      "changelog": {
+        "new": [
+          "Generated cosmic background (nebula, stars, glowing planet)",
+          "One theme colour re-themes everything",
+          "Theme Studio has 8 presets (Violet, Crimson, Ember, Gold, Emerald, Cyan, Azure, Rose)"
+        ],
+        "changed": [
+          "Cosmic background replaces castle photo",
+          "Sidebar and header artwork generated in theme colours"
+        ],
+        "fixed": [
+          "Sections staying open on top of each other"
+        ]
+      },
+      "checksums": {
+        "sha256": "PLACEHOLDER_SHA256_FOR_v2.1.0"
+      },
+      "downloads": {
+        "windows_installer": "https://github.com/vyra-project/vyra/releases/download/v2.1.0/VYRA-2.1.0-installer.exe",
+        "windows_portable": "https://github.com/vyra-project/vyra/releases/download/v2.1.0/VYRA-2.1.0-portable.zip"
+      }
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-06-01",
+      "changelog": {
+        "new": [
+          "New name: VYRA (VYRA)",
+          "Dark Fantasy UI",
+          "Modular architecture with 15 sections",
+          "Device Manager, DPI stages, full button mapping",
+          "Fire Button upgraded",
+          "Auto Clicker with click points",
+          "Key Repeater",
+          "Macro Studio",
+          "Profiles with application rules",
+          "Backups, diagnostics, overlay, theme studio"
+        ],
+        "changed": [],
+        "fixed": []
+      },
+      "checksums": {
+        "sha256": "PLACEHOLDER_SHA256_FOR_v2.0.0"
+      },
+      "downloads": {
+        "windows_installer": "https://github.com/vyra-project/vyra/releases/download/v2.0.0/VYRA-2.0.0-installer.exe",
+        "windows_portable": "https://github.com/vyra-project/vyra/releases/download/v2.0.0/VYRA-2.0.0-portable.zip"
+      }
+    }
+  ]
+}

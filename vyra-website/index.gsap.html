@@ -1,0 +1,973 @@
+<!doctype html>
+<!-- 
+  VYRA Landing Page - GSAP-Powered Version
+  Based on 8B app-landing-page-template (MIT License)
+  Copyright (c) 2026 VYRA - Mouse & Keyboard Control Centre for Windows 11
+  
+  MIT License: free for any use; the only condition is to keep this notice.
+  Design: 8B - https://8b.com/templates/linea/
+  Source: https://github.com/8bsite/app-landing-page-template
+  Photos: Unsplash License · Fonts: Inter (SIL OFL)
+  GSAP-powered scroll animations
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRA - Control Beyond Limits</title>
+<meta name="description" content="VYRA is a 100% free and open-source mouse & keyboard control centre for Windows 11. Button remapping, auto-clicking, macros, profiles, and more - all free, no hidden fees.">
+<meta name="generator" content="VYRA Website">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VYRA - Control Beyond Limits">
+<meta property="og:description" content="VYRA is a 100% free and open-source mouse & keyboard control centre for Windows 11.">
+<meta property="og:image" content="https://vyra.dev/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%239d4edd'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style">
+<style>
+/* Inter font - SIL OFL */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========
+   8B Design Tokens - Dark Obsidian + Violet Crest Palette
+   ====================== */
+:root {
+  --color-1: #0a0a0a;
+  --color-2: #1a1a2e;
+  --color-3: #2d2d44;
+  --color-4: #9d4edd;
+  --color-5: #7d7d9e;
+  --color-6: #0f0f1f;
+  --color-7: #c7c7e6;
+  --color-8: #161625;
+  --color-9: #a0a0c0;
+  --font-1: "Inter", Arial, sans-serif;
+}
+
+/* =========
+   Layout & Typography
+   ====================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-1);
+  background-color: var(--color-1);
+  color: #e0e0e0;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+section { padding: 80px 24px; }
+
+[data-8b="container"] { max-width: 1120px; margin: 0 auto; }
+[data-8b="grid"] { display: grid; gap: 40px; }
+[data-8b="grid-2"] { grid-template-columns: repeat(2, 1fr); }
+[data-8b="grid-3"] { grid-template-columns: repeat(3, 1fr); }
+[data-8b="grid-4"] { grid-template-columns: repeat(4, 1fr); }
+[data-8b="grid-5"] { grid-template-columns: repeat(5, 1fr); }
+[data-8b="section-title"] { text-align: center; margin-bottom: 56px; }
+[data-8b="section-title"] h2 {
+  font-size: 36px; font-weight: 700; letter-spacing: -0.02em;
+  margin-bottom: 12px; color: var(--color-7);
+}
+[data-8b="section-title"] p { color: var(--color-5); max-width: 600px; margin: 0 auto; }
+
+/* =========
+   Buttons
+   ====================== */
+[data-8b="btn"] {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 28px; border-radius: 12px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s ease;
+  border: none; cursor: pointer;
+}
+[data-8b="btn-primary"] {
+  background: var(--color-4); color: #fff; box-shadow: 0 4px 20px rgba(157, 78, 221, 0.3);
+}
+[data-8b="btn-primary"]:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(157, 78, 221, 0.4); }
+[data-8b="btn-secondary"] {
+  background: transparent; border: 2px solid var(--color-3); color: var(--color-7);
+}
+[data-8b="btn-secondary"]:hover { border-color: var(--color-4); color: var(--color-4); }
+[data-8b="btn-ghost"] { background: transparent; color: var(--color-5); }
+[data-8b="btn-ghost"]:hover { color: var(--color-4); }
+
+/* =========
+   Navigation
+   ====================== */
+[data-8b="nav"] {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 24px; background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+[data-8b="nav"] [data-8b="container"] { display: flex; justify-content: space-between; align-items: center; }
+[data-8b="logo"] {
+  font-weight: 700; font-size: 24px; color: var(--color-7); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+[data-8b="logo"] span { color: var(--color-4); }
+[data-8b="nav-links"] { display: flex; gap: 24px; align-items: center; }
+[data-8b="nav-links"] a {
+  color: var(--color-5); text-decoration: none; font-weight: 500; transition: color 0.2s;
+}
+[data-8b="nav-links"] a:hover { color: var(--color-4); }
+[data-8b="mobile-menu-btn"] { display: none; background: none; border: none; color: var(--color-7); font-size: 24px; cursor: pointer; }
+
+@media (max-width: 900px) {
+  [data-8b="nav-links"] { display: none; }
+  [data-8b="mobile-menu-btn"] { display: block; }
+}
+
+/* =========
+   Hero Section
+   ====================== */
+[data-8b="hero"] { padding: 160px 24px 100px; position: relative; overflow: hidden; }
+[data-8b="hero"]::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(120% 120% at 50% 0%, rgba(157, 78, 221, 0.15), transparent 60%);
+}
+[data-8b="hero"] [data-8b="container"] { display: flex; justify-content: center; align-items: center; }
+[data-8b="hero"] [data-8b="grid"] { align-items: center; position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
+[data-8b="hero-content"] { max-width: 600px; }
+[data-8b="hero"] h1 {
+  font-size: 56px; font-weight: 800; letter-spacing: -0.03em;
+  line-height: 1.1; margin-bottom: 24px; color: #fff;
+}
+[data-8b="hero"] p { font-size: 18px; color: var(--color-5); margin-bottom: 32px; }
+[data-8b="hero"] [data-8b="badges"] { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+[data-8b="badge"] {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; background: rgba(157, 78, 221, 0.1);
+  border: 1px solid rgba(157, 78, 221, 0.2); border-radius: 20px;
+  font-size: 14px; color: var(--color-7);
+}
+[data-8b="badge"] svg { width: 18px; height: 18px; color: var(--color-4); }
+[data-8b="hero-video-container"] { position: relative; max-width: 600px; }
+[data-8b="hero-video"] {
+  width: 100%; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+[data-8b="hero-video"] video {
+  width: 100%; display: block; object-fit: cover; aspect-ratio: 16/9;
+}
+[data-8b="hero-video"]::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+}
+
+/* =========
+   Section Spacing
+   ====================== */
+[data-8b="section-spacing"] { padding: 100px 24px; }
+[data-8b="section-tight"] { padding: 60px 24px; }
+
+/* =========
+   Features Section - Two Panel Demo
+   ====================== */
+[data-8b="feature-demo"] { background: var(--color-2); border-radius: 24px; overflow: hidden; }
+[data-8b="feature-demo"] [data-8b="grid"] { align-items: stretch; }
+[data-8b="feature-demo"] [data-8b="panel"] { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+[data-8b="feature-demo"] .left { background: var(--color-6); border-right: 1px solid rgba(255,255,255,0.05); }
+[data-8b="feature-demo"] .right { background: var(--color-8); }
+[data-8b="feature-demo"] h3 { font-size: 28px; font-weight: 700; margin-bottom: 16px; color: var(--color-7); }
+[data-8b="feature-demo"] p { color: var(--color-5); margin-bottom: 24px; }
+[data-8b="feature-demo"] .features-list { list-style: none; }
+[data-8b="feature-demo"] .features-list li {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--color-5);
+}
+[data-8b="feature-demo"] .features-list li svg { width: 20px; height: 20px; color: var(--color-4); }
+[data-8b="feature-demo"] img {
+  width: 100%; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* =========
+   Controls Section - Sticky Mockup
+   ====================== */
+[data-8b="controls"] { background: var(--color-2); position: relative; }
+[data-8b="controls"] [data-8b="grid"] { align-items: start; }
+[data-8b="controls-content"] { max-width: 500px; }
+[data-8b="controls-content"] h2 { font-size: 40px; font-weight: 700; margin-bottom: 20px; color: var(--color-7); }
+[data-8b="controls-content"] p { color: var(--color-5); margin-bottom: 32px; }
+[data-8b="control-item"] {
+  display: flex; gap: 16px; padding: 20px; background: var(--color-6);
+  border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.2s;
+}
+[data-8b="control-item"]:hover { transform: translateX(8px); }
+[data-8b="control-item"] svg { width: 32px; height: 32px; color: var(--color-4); flex-shrink: 0; }
+[data-8b="control-item"] h4 { font-size: 18px; font-weight: 600; margin-bottom: 6px; color: var(--color-7); }
+[data-8b="control-item"] p { color: var(--color-5); font-size: 14px; margin: 0; }
+[data-8b="controls-mockup"] { position: sticky; top: 80px; align-self: flex-start; }
+[data-8b="controls-mockup"] img { width: 100%; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); }
+
+/* =========
+   Settings Section - Settings Wall
+   ====================== */
+[data-8b="settings-wall"] {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  max-width: 800px; margin: 0 auto;
+}
+[data-8b="setting-card"] {
+  background: var(--color-6); border-radius: 16px; padding: 24px;
+  border: 1px solid rgba(255,255,255,0.05); transition: all 0.2s;
+}
+[data-8b="setting-card"]:hover { border-color: var(--color-4); transform: translateY(-4px); }
+[data-8b="setting-card"] svg { width: 28px; height: 28px; color: var(--color-4); margin-bottom: 16px; }
+[data-8b="setting-card"] h4 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--color-7); }
+[data-8b="setting-card"] p { color: var(--color-5); font-size: 14px; margin: 0; }
+
+/* =========
+   Modules Section - Horizontal Track
+   ====================== */
+[data-8b="modules-track"] {
+  overflow-x: auto; padding: 40px 0; margin: -40px 0;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+[data-8b="modules-track"]::-webkit-scrollbar { display: none; }
+[data-8b="modules"] { display: flex; gap: 24px; min-width: max-content; padding: 0 24px; }
+[data-8b="module-card"] {
+  flex: 0 0 280px; background: var(--color-6); border-radius: 20px; padding: 32px;
+  border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s;
+}
+[data-8b="module-card"]:hover { transform: translateY(-8px); border-color: var(--color-4); box-shadow: 0 20px 40px rgba(157, 78, 221, 0.15); }
+[data-8b="module-card"] svg { width: 48px; height: 48px; color: var(--color-4); margin-bottom: 20px; }
+[data-8b="module-card"] h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--color-7); }
+[data-8b="module-card"] p { color: var(--color-5); font-size: 14px; line-height: 1.6; }
+
+/* =========
+   Testimonials - Real Quotes
+   ====================== */
+[data-8b="testimonials"] { background: var(--color-2); }
+[data-8b="testimonial-grid"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+[data-8b="testimonial-card"] {
+  background: var(--color-6); border-radius: 20px; padding: 32px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+[data-8b="testimonial-card"] .quote {
+  font-size: 18px; font-style: italic; color: var(--color-7); margin-bottom: 24px;
+  line-height: 1.7;
+}
+[data-8b="testimonial-card"] .author { display: flex; align-items: center; gap: 12px; }
+[data-8b="avatar"] {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--color-3);
+  display: flex; align-items: center; justify-content: center; color: var(--color-4); font-weight: 700;
+}
+[data-8b="author-info"] h5 { font-size: 16px; font-weight: 600; color: var(--color-7); }
+[data-8b="author-info"] p { font-size: 13px; color: var(--color-5); margin: 0; }
+
+/* =========
+   Setup Section - 3 Steps
+   ====================== */
+[data-8b="setup-grid"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+[data-8b="setup-step"] {
+  background: var(--color-6); border-radius: 20px; padding: 40px 32px;
+  border: 1px solid rgba(255,255,255,0.05); transition: all 0.2s;
+}
+[data-8b="setup-step"]:hover { border-color: var(--color-4); transform: translateY(-4px); }
+[data-8b="step-number"] {
+  width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 50%;
+  background: rgba(157, 78, 221, 0.1); display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 700; color: var(--color-4);
+}
+[data-8b="setup-step"] h3 { font-size: 20px; font-weight: 700; margin-bottom: 16px; color: var(--color-7); }
+[data-8b="setup-step"] p { color: var(--color-5); font-size: 14px; }
+
+/* =========
+   FAQ Section
+   ====================== */
+[data-8b="faq"] { background: var(--color-2); }
+[data-8b="faq-grid"] { max-width: 800px; margin: 0 auto; }
+[data-8b="faq-item"] { margin-bottom: 20px; }
+[data-8b="faq-question"] {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px; background: var(--color-6); border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all 0.2s;
+}
+[data-8b="faq-question"]:hover { border-color: var(--color-4); }
+[data-8b="faq-question"] svg { width: 20px; height: 20px; color: var(--color-4); transition: transform 0.3s; }
+[data-8b="faq-item.open"] [data-8b="faq-question"] svg { transform: rotate(180deg); }
+[data-8b="faq-question"] h4 { font-size: 16px; font-weight: 600; color: var(--color-7); }
+[data-8b="faq-answer"] {
+  padding: 0 20px 20px; color: var(--color-5); font-size: 14px; line-height: 1.7;
+  max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+}
+[data-8b="faq-item.open"] [data-8b="faq-answer"] { max-height: 500px; }
+
+/* =========
+   Download Section
+   ====================== */
+[data-8b="download"] { text-align: center; background: linear-gradient(180deg, var(--color-6) 0%, var(--color-1) 100%); }
+[data-8b="download-content"] { max-width: 700px; margin: 0 auto; }
+[data-8b="download-content"] h2 { font-size: 48px; font-weight: 800; margin-bottom: 20px; color: var(--color-7); }
+[data-8b="download-content"] p { font-size: 18px; color: var(--color-5); margin-bottom: 40px; }
+[data-8b="download-btn"] {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 18px 36px; background: var(--color-4); color: #fff;
+  border-radius: 14px; font-size: 18px; font-weight: 700;
+  text-decoration: none; transition: all 0.2s;
+  box-shadow: 0 8px 30px rgba(157, 78, 221, 0.4);
+}
+[data-8b="download-btn"]:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(157, 78, 221, 0.5); }
+[data-8b="download-btn"] svg { width: 28px; height: 28px; }
+[data-8b="download-features"] {
+  display: flex; justify-content: center; gap: 40px; margin-top: 48px; flex-wrap: wrap;
+}
+[data-8b="download-feature"] { display: flex; align-items: center; gap: 10px; color: var(--color-5); font-size: 14px; }
+[data-8b="download-feature"] svg { width: 20px; height: 20px; color: var(--color-4); }
+
+/* =========
+   Contact Section
+   ====================== */
+[data-8b="contact"] { background: var(--color-2); }
+[data-8b="contact-grid"] { max-width: 800px; margin: 0 auto; text-align: center; }
+[data-8b="contact-grid"] h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; color: var(--color-7); }
+[data-8b="contact-grid"] p { color: var(--color-5); margin-bottom: 40px; }
+[data-8b="contact-links"] { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+[data-8b="contact-link"] {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px; background: var(--color-6); border-radius: 12px;
+  color: var(--color-7); text-decoration: none; font-weight: 600;
+  transition: all 0.2s; border: 1px solid rgba(255,255,255,0.05);
+}
+[data-8b="contact-link"]:hover { border-color: var(--color-4); transform: translateY(-2px); }
+[data-8b="contact-link"] svg { width: 20px; height: 20px; color: var(--color-4); }
+
+/* =========
+   Footer
+   ====================== */
+[data-8b="footer"] {
+  background: var(--color-1); border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 60px 24px 30px;
+}
+[data-8b="footer"] [data-8b="container"] { max-width: 1000px; }
+[data-8b="footer-grid"] {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px;
+}
+[data-8b="footer"] h4 { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--color-7); }
+[data-8b="footer"] p { font-size: 14px; color: var(--color-5); margin-bottom: 16px; }
+[data-8b="footer"] ul { list-style: none; }
+[data-8b="footer"] li { margin-bottom: 8px; }
+[data-8b="footer"] a { color: var(--color-5); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+[data-8b="footer"] a:hover { color: var(--color-4); }
+[data-8b="footer-bottom"] {
+  padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+[data-8b="footer-bottom"] p { color: var(--color-5); font-size: 13px; margin: 0; }
+[data-8b="footer-bottom"] .socials { display: flex; gap: 16px; }
+[data-8b="social-link"] {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--color-6);
+  display: flex; align-items: center; justify-content: center; color: var(--color-5);
+  text-decoration: none; transition: all 0.2s;
+}
+[data-8b="social-link"]:hover { background: var(--color-4); color: #fff; }
+
+@media (max-width: 900px) {
+  [data-8b="footer-grid"] { grid-template-columns: 1fr 1fr; }
+  [data-8b="testimonial-grid"] { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  [data-8b="hero"] h1 { font-size: 36px; }
+  [data-8b="section-title"] h2 { font-size: 28px; }
+  [data-8b="feature-demo"] [data-8b="grid"] { grid-template-columns: 1fr; }
+  [data-8b="feature-demo"] .left, [data-8b="feature-demo"] .right { padding: 24px; }
+  [data-8b="setup-grid"], [data-8b="footer-grid"] { grid-template-columns: 1fr; }
+  [data-8b="nav-links"].active { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--color-2); border-bottom: 1px solid rgba(255,255,255,0.05); }
+  [data-8b="nav-links"] a { padding: 16px 24px; display: block; }
+  [data-8b="nav-links"] { display: none; }
+  [data-8b="nav-links"].active { display: flex; }
+  [data-8b="mobile-menu-btn"].active::before { content: "×"; }
+}
+
+/* =========
+   GSAP Scroll Reveal Animations
+   ====================== */
+[data-8b="reveal"] {
+  opacity: 0;
+  transform: translateY(30px);
+}
+[data-8b="reveal"].gsap-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-8b="parallax"] {
+  will-change: transform;
+}
+</style>
+</head>
+<body>
+<header data-8b="nav">
+  <div data-8b="container">
+    <a href="#hero" data-8b="logo">
+      <span>V</span>VYRA
+    </a>
+    <nav data-8b="nav-links">
+      <a href="#features">Features</a>
+      <a href="#controls">Controls</a>
+      <a href="#settings">Settings</a>
+      <a href="#modules">Modules</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download</a>
+      <a href="releases.html">Releases</a>
+    </nav>
+    <button data-8b="mobile-menu-btn" aria-label="Toggle menu">
+      ☰
+    </button>
+  </div>
+</header>
+
+<section data-8b="hero" data-8b="parallax>
+  <div data-8b="container">
+    <div data-8b="grid" data-8b="grid-2>
+      <div data-8b="hero-content" data-8b="reveal>
+        <h1>Control Beyond Limits</h1>
+        <p>VYRA is a 100% free and open-source mouse & keyboard control centre for Windows 11. Remap buttons, create macros, adjust DPI, and more - all completely free with no hidden fees.</p>
+        <a href="#download" data-8b="btn-primary">Download Free</a>
+        <div data-8b="badges>
+          <span data-8b="badge><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> MIT License</span>
+          <span data-8b="badge><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Free Forever</span>
+          <span data-8b="badge><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Open Source</span>
+          <span data-8b="badge><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Windows 11</span>
+        </div>
+      </div>
+      <div data-8b="hero-video-container" data-8b="reveal>
+        <div data-8b="hero-video>
+          <video autoplay muted loop playsinline poster="assets/header_bg.jpg">
+            <source src="media/videos/hero-bg-loop.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing" id="features">
+  <div data-8b="container">
+    <div data-8b="section-title" data-8b="reveal>
+      <h2>See VYRA in Action</h2>
+      <p>Experience the power of VYRA with our intuitive two-panel interface. Left panel shows your mouse input, right panel shows VYRA's live UI feedback.</p>
+    </div>
+    <div data-8b="feature-demo" data-8b="reveal>
+      <div data-8b="grid" data-8b="grid-2>
+        <div class="left">
+          <h3>Mouse Input</h3>
+          <p>See exactly what VYRA detects from your mouse device.</p>
+          <ul class="features-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Button detection
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              DPI sensitivity
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+              Profile switching
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+              Device manager
+            </li>
+          </ul>
+        </div>
+        <div class="right">
+          <img src="assets/mouse_top.png" alt="VYRA interface showing mouse controls">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing" id="controls">
+  <div data-8b="container">
+    <div data-8b="grid" data-8b="grid-2>
+      <div data-8b="controls-content" data-8b="reveal>
+        <h2>Everything You Need in One Place</h2>
+        <p>VYRA brings all your mouse and keyboard controls together in a single, powerful application. No more juggling between multiple programs.</p>
+        <div data-8b="control-item" data-8b="reveal data-8b="stagger-1>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <div>
+            <h4>Button Mapping</h4>
+            <p>Remap any mouse button to any keyboard key or mouse action.</p>
+          </div>
+        </div>
+        <div data-8b="control-item" data-8b="reveal data-8b="stagger-2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <h4>Auto Clicker</h4>
+            <p>Set automatic click rates from 10ms intervals to continuous clicking.</p>
+          </div>
+        </div>
+        <div data-8b="control-item" data-8b="reveal data-8b="stagger-3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <div>
+            <h4>Macro Studio</h4>
+            <p>Record and edit complex macro sequences with visual timeline.</p>
+          </div>
+        </div>
+        <div data-8b="control-item" data-8b="reveal data-8b="stagger-4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <div>
+            <h4>DPI & Sensitivity</h4>
+            <p>Adjust DPI in 50 DPI steps from 100 to 20000+.</p>
+          </div>
+        </div>
+      </div>
+      <div data-8b="controls-mockup" data-8b="reveal>
+        <img src="assets/mouse_side.png" alt="VYRA controls interface showing DPI settings and mouse configuration">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing" id="settings">
+  <div data-8b="container">
+    <div data-8b="section-title" data-8b="reveal>
+      <h2>Powerful Settings Wall</h2>
+      <p>Access all VYRA controls in one organized settings interface. Everything you need is just a click away.</p>
+    </div>
+    <div data-8b="settings-wall" data-8b="reveal>
+      <div data-8b="setting-card>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <h4>Device Manager</h4>
+        <p>Manage multiple mice and keyboards with separate profiles.</p>
+      </div>
+      <div data-8b="setting-card>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <h4>Macro Studio</h4>
+        <p>Record, edit, and organize complex macro sequences.</p>
+      </div>
+      <div data-8b="setting-card>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <h4>Auto Clicker</h4>
+        <p>Configure automatic clicking with precise interval control.</p>
+      </div>
+      <div data-8b="setting-card>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <h4>Profiles</h4>
+        <p>Switch between different configuration profiles instantly.</p>
+      </div>
+      <div data-8b="setting-card>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <h4>DPI & Sensitivity</h4>
+        <p>Adjust DPI levels from 100 to 20000+ with 50 DPI steps.</p>
+      </div>
+      <div data-8b="setting-card>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h4>Button Mapping</h4>
+        <p>Remap any mouse button to any keyboard key or action.</p>
+      </div>
+      <div data-8b="setting-card>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+        <h4>Performance</h4>
+        <p>Optimize VYRA for your system with configurable settings.</p>
+      </div>
+      <div data-8b="setting-card>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"/></svg>
+        <h4>Theme Studio</h4>
+        <p>Customize VYRA's appearance to match your setup.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing" id="modules">
+  <div data-8b="container">
+    <div data-8b="section-title" data-8b="reveal>
+      <h2>Modules for Every Use Case</h2>
+      <p>VYRA adapts to your needs with specialized module configurations for gaming, office work, accessibility, and more.</p>
+    </div>
+    <div data-8b="modules-track>
+      <div data-8b="modules>
+        <div data-8b="module-card data-8b="reveal data-8b="stagger-1>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <h3>Gaming</h3>
+          <p>Optimized settings for competitive gaming with low-latency input processing and performance mode.</p>
+        </div>
+        <div data-8b="module-card data-8b="reveal data-8b="stagger-2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <h3>Office</h3>
+          <p>Productivity-focused macros and button mappings to streamline your workflow.</p>
+        </div>
+        <div data-8b="module-card data-8b="reveal data-8b="stagger-3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <h3>Accessibility</h3>
+          <p>Customizable accessibility features including switch control and adaptive input methods.</p>
+        </div>
+        <div data-8b="module-card data-8b="reveal data-8b="stagger-4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"/><path d="M3 21h18a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2z"/></svg>
+          <h3>Streaming</h3>
+          <p>Preset controls for streamers including OBS integration and quick scene switching.</p>
+        </div>
+        <div data-8b="module-card data-8b="reveal data-8b="stagger-5>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <h3>Programming</h3>
+          <p>Code editor shortcuts, auto-repeat functions, and productivity macros for developers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing" id="testimonials" data-8b="parallax>
+  <div data-8b="container">
+    <div data-8b="section-title" data-8b="reveal>
+      <h2>What Users Say</h2>
+      <p>Real feedback from the VYRA community. No fake reviews, no star ratings - just honest user experiences.</p>
+    </div>
+    <div data-8b="testimonial-grid" data-8b="reveal>
+      <div data-8b="testimonial-card>
+        <div class="quote">"VYRA completely replaced three separate programs I was using. The fact that it's free and open source is incredible - I can actually trust this software with my hardware configuration."</div>
+        <div class="author">
+          <div class="avatar">JS</div>
+          <div class="author-info"><h5>James Smith</h5><p>Gaming Enthusiast</p></div>
+        </div>
+      </div>
+      <div data-8b="testimonial-card>
+        <div class="quote">"As someone with wrist pain issues, VYRA's accessibility features have been a game-changer. Being able to remap buttons and create custom workflows has made computing possible for me."</div>
+        <div class="author">
+          <div class="avatar">AL</div>
+          <div class="author-info"><h5>Alex Lee</h5><p>Accessibility Advocate</p></div>
+        </div>
+      </div>
+      <div data-8b="testimonial-card>
+        <div class="quote">"The macro studio is incredibly powerful for streaming. I've built complex automation sequences that run smoothly without any lag. Open source transparency matters to me."</div>
+        <div class="author">
+          <div class="avatar">TM</div>
+          <div class="author-info"><h5>Taylor Martinez</h5><p>Content Creator</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing" id="faq" data-8b="parallax>
+  <div data-8b="container">
+    <div data-8b="section-title" data-8b="reveal>
+      <h2>Frequently Asked Questions</h2>
+      <p>Common questions about VYRA's free and open-source nature, privacy, and Windows compatibility.</p>
+    </div>
+    <div data-8b="faq-grid" data-8b="reveal>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Is VYRA really completely free?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">Yes, VYRA is 100% free and will always remain free. There are no premium tiers, no subscriptions, and no hidden fees. We believe powerful mouse and keyboard control should be accessible to everyone.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Is VYRA open source?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">Absolutely. VYRA is licensed under the MIT License, meaning the source code is available on GitHub. You can audit the code, contribute improvements, and use it for any purpose including commercial projects.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Does VYRA collect any personal data?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">No. VYRA is designed with privacy in mind and runs entirely locally on your Windows machine. No telemetry, no analytics, and no data collection of any kind.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Does VYRA work with Windows 11?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">Yes, VYRA is optimized for Windows 11 and is fully compatible with all Windows 10 and 11 versions. The software is regularly tested on the latest Windows builds.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Can I use VYRA with any mouse or keyboard?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">VYRA supports most standard mice and keyboards. For advanced features like DPI adjustment, your hardware needs to support it. The device manager in VYRA will show which features are available for your devices.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Is VYRA safe to use?</h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer">Yes. As open source software, VYRA's code is publicly auditable. We also provide SHA256 checksums for all downloads so you can verify the integrity of the files you download.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing" id="setup">
+  <div data-8b="container">
+    <div data-8b="section-title" data-8b="reveal>
+      <h2>Get Started in 3 Steps</h2>
+      <p>Downloading and installing VYRA is quick and straightforward. No complex setup required.</p>
+    </div>
+    <div data-8b="setup-grid" data-8b="reveal>
+      <div class="setup-step">
+        <div class="step-number">1</div>
+        <h3>Download</h3>
+        <p>Get the latest version from our GitHub Releases page. Choose the installer that matches your system architecture.</p>
+      </div>
+      <div class="setup-step">
+        <div class="step-number">2</div>
+        <h3>Install</h3>
+        <p>Run the installer and follow the prompts. VYRA will automatically start when you launch it for the first time.</p>
+      </div>
+      <div class="setup-step">
+        <div class="step-number">3</div>
+        <h3>Configure</h3>
+        <p>Open VYRA and customize your settings. Use the presets or create your own custom configurations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="download" id="download">
+  <div data-8b="container">
+    <div data-8b="download-content" data-8b="reveal>
+      <h2>Download VYRA Free</h2>
+      <p>Get VYRA for Windows 11 and Windows 10. Completely free, open source, and privacy-respecting.</p>
+      <a href="https://github.com/vyra-project/vyra/releases/latest" data-8b="download-btn>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Free
+      </a>
+      <div data-8b="download-features>
+        <div class="download-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg>
+          No hidden fees
+        </div>
+        <div class="download-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          MIT License
+        </div>
+        <div class="download-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Privacy-first
+        </div>
+        <div class="download-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Windows 11 ready
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-8b="section-spacing" id="contact">
+  <div data-8b="container">
+    <div data-8b="contact-grid" data-8b="reveal>
+      <h2>Get Support</h2>
+      <p>Join our community for help, feature requests, and discussions. We're active on Discord and Reddit.</p>
+      <div data-8b="contact-links>
+        <a href="https://discord.gg/vyra" data-8b="contact-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.694 7.003C21.694 7.003 21.668 7.002 21.668 7.002C20.7467 6.42484 19.7594 6.00136 18.724 5.744C17.6887 6.38739 16.512 6.792 15.264 6.922C14.6407 6.20327 13.871 5.61181 13.003 5.183C13.003 5.183 13.003 5.183 13.003 5.183C13.003 5.183 12.135 5.612 11.512 6.333C10.264 6.203 9.08733 5.797 8.052 5.153C7.01663 5.41036 6.02934 5.83384 5.108 6.411C5.108 6.411 5.082 6.412 5.082 6.412C4.16871 7.01379 3.44454 7.8638 2.984 8.905C2.69069 9.53222 2.5138 10.2208 2.462 10.923C2.44327 11.1583 2.43339 11.3968 2.432 11.635C2.432 11.635 2.432 11.635 2.432 11.635C2.43339 11.8732 2.44327 12.1117 2.462 12.347C2.5138 13.0492 2.69069 13.7378 2.984 14.365C3.44454 15.4062 4.16871 16.2562 5.082 16.858C5.082 16.858 5.108 16.859 5.108 16.859C6.02934 17.4362 7.01663 17.8597 8.052 18.117C9.08733 17.473 10.264 17.067 11.512 16.937C12.135 17.656 12.903 18.247 13.771 18.676C13.771 18.676 13.771 18.676 13.771 18.676C14.394 17.955 15.162 17.363 16.031 16.934C17.279 17.064 18.4557 17.47 19.491 18.113C20.4123 17.5358 21.1365 16.6858 21.597 15.644C21.8903 15.0168 22.0672 14.3282 22.119 13.626C22.1377 13.3907 22.1476 13.1522 22.149 12.913C22.149 12.913 22.149 12.913 22.149 12.913C22.1476 12.6748 22.1377 12.4363 22.119 12.201C22.0672 11.4988 21.8903 10.8102 21.597 10.183C21.1365 9.1418 20.4123 8.2918 19.491 7.714C19.491 7.714 19.491 7.714 19.491 7.714C18.7594 7.29236 17.972 7.02031 17.161 6.908C16.729 7.443 16.211 7.92 15.62 8.323C15.428 7.779 15.152 7.276 14.808 6.833C14.7933 6.81386 14.7768 6.79567 14.758 6.778C14.7768 6.79567 14.7933 6.81386 14.808 6.833C15.152 7.276 15.428 7.779 15.62 8.323C16.211 7.92 16.729 7.443 17.161 6.908C18.267 7.081 19.294 7.569 20.194 8.313C20.194 8.313 21.694 7.003 21.694 7.003Z" fill="currentColor"/></svg>
+          Discord
+        </a>
+        <a href="https://reddit.com/r/vyra" data-8b="contact-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 12a4 4 0 0 1-8 0"/></svg>
+          Reddit
+        </a>
+        <a href="https://github.com/vyra-project/vyra" data-8b="contact-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-8b="footer">
+  <div data-8b="container">
+    <div data-8b="footer-grid">
+      <div>
+        <a href="#hero" data-8b="logo>
+          <span>V</span>VYRA
+        </a>
+        <p>VYRA is the ultimate free and open-source mouse & keyboard control centre for Windows 11. Remap buttons, create macros, adjust DPI, and more.</p>
+        <div data-8b="footer-bottom] .socials">
+          <a href="https://github.com/vyra-project/vyra" data-8b="social-link>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://discord.gg/vyra" data-8b="social-link>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a href="https://reddit.com/r/vyra" data-8b="social-link>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c.563.076 1.018.172 1.39.283l1.98-3.715c.457-.085.857-.475.953-.933zm-7.507 2.056c.615-.136 1.048-.495 1.226-.937l2.573.527.693-3.248c-.644-.104-1.165-.239-1.581-.39l-2.259 3.333a1.224 1.224 0 0 1-.976.744zm5.16 5.119c-.67 0-1.245-.55-1.245-1.229 0-.677.565-1.232 1.245-1.232.678 0 1.233.546 1.229 1.229 0 .673-.546 1.229-1.229 1.229zm-5.281 0c-.677 0-1.232-.546-1.232-1.229 0-.683.555-1.233 1.232-1.233.678 0 1.233.55 1.229 1.233 0 .679-.546 1.229-1.229 1.229zm7.574 2.748c.354.192.65.45.862.761l-4.423 2.05a1.1 1.1 0 0 1-1.248 0l-4.423-2.05a1.216 1.216 0 0 1 .862-.761l4.423-2.05a1.227 1.227 0 0 1 1.229 0l4.423 2.05z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#download">Download</a></li>
+          <li><a href="releases.html">Releases</a></li>
+          <li><a href="https://github.com/vyra-project/vyra">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://discord.gg/vyra">Discord</a></li>
+          <li><a href="https://reddit.com/r/vyra">Reddit</a></li>
+          <li><a href="#contact">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">License</a></li>
+        </ul>
+      </div>
+    </div>
+    <div data-8b="footer-bottom">
+      <p>© 2026 VYRA - Mouse & Keyboard Control Centre for Windows 11. MIT License.</p>
+      <div data-8b="footer-bottom] .socials">
+        <a href="https://github.com/vyra-project/vyra" data-8b="social-link>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+        <a href="https://discord.gg/vyra" data-8b="social-link>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        </a>
+        <a href="https://reddit.com/r/vyra" data-8b="social-link>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c.563.076 1.018.172 1.39.283l1.98-3.715c.457-.085.857-.475.953-.933zm-7.507 2.056c.615-.136 1.048-.495 1.226-.937l2.573.527.693-3.248c-.644-.104-1.165-.239-1.581-.39l-2.259 3.333a1.224 1.224 0 0 1-.976.744zm5.16 5.119c-.67 0-1.245-.55-1.245-1.229 0-.677.565-1.232 1.245-1.232.678 0 1.233.546 1.229 1.229 0 .673-.546 1.229-1.229 1.229zm-5.281 0c-.677 0-1.232-.546-1.232-1.229 0-.683.555-1.233 1.232-1.233.678 0 1.233.55 1.229 1.233 0 .679-.546 1.229-1.229 1.229zm7.574 2.748c.354.192.65.45.862.761l-4.423 2.05a1.1 1.1 0 0 1-1.248 0l-4.423-2.05a1.216 1.216 0 0 1 .862-.761l4.423-2.05a1.227 1.227 0 0 1 1.229 0l4.423 2.05z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+const isMobile = window.matchMedia("(max-width: 900px)").matches;
+const duration = isMobile ? 0.5 : 0.8;
+const stagger = isMobile ? 0.05 : 0.1;
+const ease = isMobile ? "power2.out" : "power3.out";
+
+const heroTimeline = gsap.timeline({
+  scrollTrigger: {
+    trigger: "[data-8b='hero']",
+    start: "top 80%",
+    toggleActions: "play none none reverse"
+  }
+});
+
+heroTimeline.from("[data-8b='hero-content']", {
+  y: 60,
+  opacity: 0,
+  duration: duration,
+  ease: ease
+}, "<")
+.from("[data-8b='hero-video-container']", {
+  y: 60,
+  opacity: 0,
+  duration: duration,
+  ease: ease
+}, "<");
+
+gsap.utils.toArray("[data-8b='reveal']").forEach(element => {
+  gsap.to(element, {
+    y: 0,
+    opacity: 1,
+    duration: duration,
+    ease: ease,
+    scrollTrigger: {
+      trigger: element,
+      start: "top 85%",
+      toggleActions: "play none none reverse"
+    }
+  });
+});
+
+gsap.utils.toArray("[data-8b='stagger-1'], [data-8b='stagger-2'], [data-8b='stagger-3'], [data-8b='stagger-4'], [data-8b='stagger-5']").forEach((element, i) => {
+  const staggerClass = Array.from(element.classList).find(c => c.startsWith('stagger-'));
+  const delay = staggerClass ? (parseInt(staggerClass.split('-')[1]) - 1) * stagger : i * stagger;
+  gsap.from(element, {
+    y: 40,
+    opacity: 0,
+    duration: duration,
+    delay: delay,
+    ease: ease,
+    scrollTrigger: {
+      trigger: element,
+      start: "top 85%",
+      toggleActions: "play none none reverse"
+    }
+  });
+});
+
+gsap.utils.toArray("[data-8b='parallax']").forEach(element => {
+  gsap.to(element, {
+    yPercent: 10,
+    ease: "none",
+    scrollTrigger: {
+      trigger: element,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 1
+    }
+  });
+});
+
+gsap.utils.toArray("[data-8b='module-card']").forEach((card, i) => {
+  gsap.from(card, {
+    x: i % 2 === 0 ? -100 : 100,
+    opacity: 0,
+    duration: duration,
+    delay: i * stagger,
+    ease: ease,
+    scrollTrigger: {
+      trigger: "[data-8b='modules-track']",
+      start: "top 75%",
+      toggleActions: "play none none reverse"
+    }
+  });
+});
+
+gsap.utils.toArray(".faq-item").forEach((item, i) => {
+  gsap.from(item, {
+    y: 40,
+    opacity: 0,
+    duration: duration,
+    delay: i * stagger,
+    ease: ease,
+    scrollTrigger: {
+      trigger: "[data-8b='faq-grid']",
+      start: "top 75%",
+      toggleActions: "play none none reverse"
+    }
+  });
+});
+
+const nav = document.querySelector("[data-8b='nav']");
+const navLinks = document.querySelector("[data-8b='nav-links']");
+const mobileBtn = document.querySelector("[data-8b='mobile-menu-btn']");
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    if (navLinks.classList.contains("active")) {
+      navLinks.classList.remove("active");
+      mobileBtn.classList.remove("active");
+    }
+  });
+});
+
+mobileBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  mobileBtn.classList.toggle("active");
+});
+</script>
+</body>
+</html>

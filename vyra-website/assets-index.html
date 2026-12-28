@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRA Website - Media Assets Index</title>
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #c7c7e6;
+            padding: 40px;
+            line-height: 1.6;
+        }
+        h1, h2 { color: #9d4edd; }
+        .section { margin-bottom: 40px; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 8px 0; padding: 12px; background: #1a1a2e; border-radius: 8px; }
+        code { color: #9d4edd; }
+        .status-ok { color: #33cc7a; }
+        .status-missing { color: #ff6b6b; }
+        .total { font-weight: bold; margin-top: 20px; padding-top: 20px; border-top: 1px solid #2d2d44; }
+    </style>
+</head>
+<body>
+    <h1>VYRA Website - Media Assets Index</h1>
+    
+    <div class="section">
+        <h2>Media Assets Status</h2>
+        <p>This page verifies all media assets are correctly placed for the VYRA website.</p>
+    </div>
+
+    <div class="section">
+        <h2>Videos</h2>
+        <ul>
+            <li><code>public/media/videos/hero-bg-loop.mp4</code> - <span id="video-hero" class="status-missing">MISSING</span></li>
+            <li><code>public/media/videos/frame-timing-loop.mp4</code> - <span id="video-frame" class="status-missing">MISSING</span></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Screenshots (15 total)</h2>
+        <ul>
+            <li><code>public/media/screenshots/About.png</code> - <span id="ss-about" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/auto-clicker.png</code> - <span id="ss-auto" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/Automation.png</code> - <span id="ss-auto2" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/button-mapping.png</code> - <span id="ss-button" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/Dashboard.png</code> - <span id="ss-dash" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/device-manager.png</code> - <span id="ss-device" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/dpi-and-sensitivity.png</code> - <span id="ss-dpi" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/fire-button.png</code> - <span id="ss-fire" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/macro-studio.png</code> - <span id="ss-macro" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/mouse-settings.png</code> - <span id="ss-mouse" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/Performance.png</code> - <span id="ss-perf" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/Profiles.png</code> - <span id="ss-pro" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/scroll-and-wheel.png</code> - <span id="ss-scroll" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/Settings.png</code> - <span id="ss-set" class="status-missing">MISSING</span></li>
+            <li><code>public/media/screenshots/theme-studio.png</code> - <span id="ss-theme" class="status-missing">MISSING</span></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Graphics</h2>
+        <ul>
+            <li><code>public/media/graphics/bench-timing-proof.png</code> - <span id="gr-bench" class="status-missing">MISSING</span></li>
+            <li><code>public/media/graphics/desk-setup-proof.png</code> - <span id="gr-desk" class="status-missing">MISSING</span></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>VYRA Assets</h2>
+        <ul>
+            <li><code>public/assets/fonts/Inter-Regular.ttf</code> - <span id="font-reg" class="status-missing">MISSING</span></li>
+            <li><code>public/assets/fonts/Inter-Bold.ttf</code> - <span id="font-bold" class="status-missing">MISSING</span></li>
+            <li><code>public/assets/header_bg.jpg</code> - <span id="img-header" class="status-missing">MISSING</span></li>
+            <li><code>public/assets/fx_circle.png</code> - <span id="img-fx" class="status-missing">MISSING</span></li>
+            <li><code>public/assets/mouse_*.png</code> - <span id="img-mouse" class="status-missing">MISSING</span></li>
+            <li><code>public/assets/app_icon.ico</code> - <span id="img-icon" class="status-missing">MISSING</span></li>
+            <li><code>public/assets/icons/*.png</code> (100+ files) - <span id="icons" class="status-missing">MISSING</span></li>
+        </ul>
+    </div>
+
+    <div class="section total">
+        <h2>Summary</h2>
+        <p id="summary">Assets verification...</p>
+    </div>
+
+    <script>
+        function checkAsset(id, path) {
+            fetch(path, { method: 'HEAD', cache: 'no-store' })
+                .then(response => {
+                    if (response.ok) {
+                        document.getElementById(id).textContent = '✓ PRESENT';
+                        document.getElementById(id).className = 'status-ok';
+                    } else {
+                        document.getElementById(id).textContent = '✗ MISSING';
+                    }
+                })
+                .catch(err => {
+                    document.getElementById(id).textContent = '✗ CHECK FAILED';
+                });
+        }
+
+        const assets = {
+            'video-hero': 'videos/hero-bg-loop.mp4',
+            'video-frame': 'videos/frame-timing-loop.mp4',
+            'ss-about': 'screenshots/About.png',
+            'ss-auto': 'screenshots/auto-clicker.png',
+            'ss-auto2': 'screenshots/Automation.png',
+            'ss-button': 'screenshots/button-mapping.png',
+            'ss-dash': 'screenshots/Dashboard.png',
+            'ss-device': 'screenshots/device-manager.png',
+            'ss-dpi': 'screenshots/dpi-and-sensitivity.png',
+            'ss-fire': 'screenshots/fire-button.png',
+            'ss-macro': 'screenshots/macro-studio.png',
+            'ss-mouse': 'screenshots/mouse-settings.png',
+            'ss-perf': 'screenshots/Performance.png',
+            'ss-pro': 'screenshots/Profiles.png',
+            'ss-scroll': 'screenshots/scroll-and-wheel.png',
+            'ss-set': 'screenshots/Settings.png',
+            'ss-theme': 'screenshots/theme-studio.png',
+            'gr-bench': 'graphics/bench-timing-proof.png',
+            'gr-desk': 'graphics/desk-setup-proof.png',
+            'font-reg': 'assets/fonts/Inter-Regular.ttf',
+            'font-bold': 'assets/fonts/Inter-Bold.ttf',
+            'img-header': 'assets/header_bg.jpg',
+            'img-fx': 'assets/fx_circle.png',
+            'img-mouse': 'assets/mouse_map.png',
+            'img-icon': 'assets/app_icon.ico'
+        };
+
+        let checked = 0, total = Object.keys(assets).length;
+        Object.entries(assets).forEach(([id, path]) => checkAsset(id, path));
+
+        setTimeout(() => {
+            document.getElementById('summary').textContent = 'Assets verification complete. Open the website directly to see if all content loads correctly.';
+        }, 2000);
+    </script>
+</body>
+</html>
